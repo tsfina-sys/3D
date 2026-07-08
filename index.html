@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07131f" />
+  <title>3D Map D1</title>
+
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="preconnect" href="https://tiles.mapterhorn.com">
+
+  <link
+    href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="map" aria-label="Τρισδιάστατος χάρτης"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">3D</div>
+      <div>
+        <strong>3D MAP</strong>
+        <span>Δοκιμαστική έκδοση D1</span>
+      </div>
+    </div>
+    <button id="panelToggle" class="icon-btn" type="button" aria-label="Άνοιγμα επιλογών">☰</button>
+  </header>
+
+  <aside id="panel" class="panel">
+    <div class="panel-header">
+      <div>
+        <h1>Τρισδιάστατος χάρτης</h1>
+        <p>Σύρε, περιστρέψε, άλλαξε κλίση και κάνε zoom.</p>
+      </div>
+      <button id="panelClose" class="icon-btn" type="button" aria-label="Κλείσιμο">×</button>
+    </div>
+
+    <section>
+      <h2>Έτοιμες τοποθεσίες</h2>
+      <div class="button-grid">
+        <button class="place-btn active" data-place="greece" type="button">🇬🇷 Ελλάδα</button>
+        <button class="place-btn" data-place="olympus" type="button">⛰️ Όλυμπος</button>
+        <button class="place-btn" data-place="athens" type="button">🏙️ Αθήνα</button>
+        <button class="place-btn" data-place="crete" type="button">🏔️ Κρήτη</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Προβολή</h2>
+      <div class="button-grid">
+        <button id="view3d" class="mode-btn active" type="button">3D</button>
+        <button id="view2d" class="mode-btn" type="button">2D</button>
+        <button id="northUp" class="mode-btn" type="button">Βορράς ↑</button>
+        <button id="locateMe" class="mode-btn" type="button">📍 Θέση μου</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="range-title">
+        <h2>Ένταση ανάγλυφου</h2>
+        <output id="terrainValue">1.4×</output>
+      </div>
+      <input id="terrainRange" type="range" min="0" max="3" value="1.4" step="0.1" />
+      <div class="range-labels"><span>Επίπεδο</span><span>Έντονο</span></div>
+    </section>
+
+    <section class="help">
+      <h2>Χειρισμός</h2>
+      <p><b>Κινητό:</b> ένα δάχτυλο μετακίνηση, δύο δάχτυλα zoom/περιστροφή/κλίση.</p>
+      <p><b>Υπολογιστής:</b> αριστερό κλικ μετακίνηση, δεξί κλικ περιστροφή/κλίση.</p>
+    </section>
+  </aside>
+
+  <div class="info-card" aria-live="polite">
+    <div>
+      <span>LAT</span>
+      <strong id="latValue">—</strong>
+    </div>
+    <div>
+      <span>LON</span>
+      <strong id="lonValue">—</strong>
+    </div>
+    <div>
+      <span>ΥΨΟΜΕΤΡΟ ΕΔΑΦΟΥΣ</span>
+      <strong id="elevationValue">—</strong>
+    </div>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <span>Φόρτωση 3D εδάφους…</span>
+  </div>
+
+  <div id="errorBox" class="error-box" hidden>
+    Δεν μπόρεσε να φορτωθεί ο χάρτης. Έλεγξε τη σύνδεση στο διαδίκτυο και δοκίμασε ξανά.
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
